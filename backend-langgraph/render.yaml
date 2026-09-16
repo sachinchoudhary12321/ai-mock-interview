@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: mock-interview-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    disk:
+      name: data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:////data/interview.db
+      - key: CHECKPOINT_DB_PATH
+        value: /data/langgraph_checkpoints.sqlite
+      - key: GROQ_API_KEY
+        sync: false
